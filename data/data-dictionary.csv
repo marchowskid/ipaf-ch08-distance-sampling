@@ -1,0 +1,34 @@
+table,variable,unit_or_values,description
+segments.csv,survey_id,identifier,Teaching survey identifier.
+segments.csv,segment_id,identifier,One on-effort segment on one side of the aircraft. Join key for flock and count records.
+segments.csv,transect_id,identifier,Sampling line. Retain the whole transect in resampling or validation.
+segments.csv,side,L / R,Aircraft side relative to flight direction.
+segments.csv,double_observer,0 / 1,A second observer covered the same strip when this flag is 1.
+segments.csv,length_km,km,Effort along this single side-segment.
+segments.csv,half_width_m,m,Nominal width searched on this side of the line.
+segments.csv,strip_area_km2,km²,Single-side segment length times strip half-width.
+segments.csv,e_m,m,"Easting in PL-1992 (EPSG:2180), segment midpoint or grid representative point."
+segments.csv,n_m,m,"Northing in PL-1992 (EPSG:2180), segment midpoint or grid representative point."
+segments.csv,depth_m,m,"Depth at the representative point, positive below sea level."
+flocks.csv,flock_id,identifier,Unique simulated flock seen by at least one observer.
+flocks.csv,segment_id,identifier,One on-effort segment on one side of the aircraft. Join key for flock and count records.
+flocks.csv,species,code,CLAHYE = Long-tailed Duck (Clangula hyemalis).
+flocks.csv,flock_size,birds,Number of individuals in the flock.
+flocks.csv,distance_m,m,Simulated perpendicular distance of the flock to the aircraft track.
+flocks.csv,band,A1 / A2 / B1 / B2,"Adjacent distance intervals [0,91), [91,163), [163,260), [260,432] m."
+flocks.csv,seen_o1,0 / 1,"Primary observer on this side: 0 missed, 1 detected."
+flocks.csv,seen_o2,0 / 1 / blank,"Secondary observer on the left: 0 missed, 1 detected. Blank denotes off duty on the right."
+segment_counts.csv,segment_id,identifier,One on-effort segment on one side of the aircraft. Join key for flock and count records.
+segment_counts.csv,primary_flocks,flocks,Flocks seen by the primary observer on this segment. Includes zero.
+segment_counts.csv,primary_birds,birds,Birds seen by the primary observer on this segment. Includes zero.
+segment_counts.csv,unique_flocks,flocks,Flocks in the union of active observer lists.
+segment_counts.csv,unique_birds,birds,"Individuals in the union of active observer lists, counting paired flocks once."
+grid.csv,cell_id,identifier,"Unique clipped water-grid cell, also the GeoPackage join key."
+grid.csv,e_m,m,"Easting in PL-1992 (EPSG:2180), segment midpoint or grid representative point."
+grid.csv,n_m,m,"Northing in PL-1992 (EPSG:2180), segment midpoint or grid representative point."
+grid.csv,area_km2,km²,Water area of the cell after clipping. Use to integrate predicted density.
+grid.csv,depth_m,m,"Depth at the representative point, positive below sea level."
+simulation/encounter_rates.csv,segment_id,identifier,One on-effort segment on one side of the aircraft. Join key for flock and count records.
+simulation/encounter_rates.csv,expected_primary_flocks_per_side_km,flocks/side-km,Smoothed expected primary encounter rate used only by the simulator.
+simulation/flock_sizes.csv,flock_size,birds,Number of individuals in the flock.
+simulation/flock_sizes.csv,frequency,flocks,Frequency of the corresponding flock size in the empirical calibration distribution.

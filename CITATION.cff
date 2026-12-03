@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the version of the chapter materials used in your analysis."
+type: software
+title: "Estimating abundance with distance sampling: Chapter 8 companion materials"
+authors:
+  - family-names: Marchowski
+    given-names: Dominik
+version: "0.1.0"
+date-released: "2026-12-03"
+abstract: "Worked R examples, a shipboard distance-ruler workbook and a Pomeranian Bay teaching dataset. Flock observations are simulated on real flight geometry. The examples cover detection, regional abundance and spatial density modelling."
+keywords:
+  - distance sampling
+  - seabirds
+  - Pomeranian Bay
+  - density surface modelling
